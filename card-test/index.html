@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>땡큐카드 만들기 · 그린빈포토</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&family=Noto+Sans+KR:wght@300;400;500&family=Hi+Melody&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--hd:#f0f7ea;--cs:#fffae0;--vc:#eee59f;--wg:#aad480;--em:#75c97f;--ink:#1e2a20;--mute:#6f7f71}
 *{box-sizing:border-box;min-width:0}
@@ -151,31 +151,42 @@ function draw(){
   const full=style==='full';
   if(full){const g=ctx.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'rgba(30,42,32,0)');g.addColorStop(1,'rgba(30,42,32,.72)');ctx.fillStyle=g;ctx.fillRect(0,H*.55,W,H*.45)}
   const ink=full?'#ffffff':C.ink,mute=full?'rgba(255,255,255,.82)':C.mute;
-  const m=Math.round(W*.07),fs=Math.round(W*.04);
+  const m=Math.round(W*.07),fs=Math.round(W*.04),fk=Math.round(W*.052);
+  const KO='"Roboto","Hi Melody",cursive',KLS=-fk*.015,ELS=.02;
   ctx.textBaseline='alphabetic';
-  if('letterSpacing' in ctx)ctx.letterSpacing=(-fs*.02)+'px';
-  ctx.font='400 '+fs+'px "Noto Sans KR",sans-serif';
+  if('letterSpacing' in ctx)ctx.letterSpacing=KLS+'px';
+  ctx.font='400 '+fk+'px '+KO;
+  ensureFont($('msg').value+$('names').value);
   const lines=wrap($('msg').value.trim(),W-2*m);
-  const lh=fs*1.6;
+  const lh=fk*1.5-10;
   const names=$('names').value.trim(),date=$('date').value.trim();
   const footH=(names||date)?fs*2.6:0;
-  let y=full?H-m-footH-(lines.length-1)*lh:b.y+b.h+m*.9+fs;
+  let y=full?H-m-footH-(lines.length-1)*lh:b.y+b.h+m*.9+fk;
   ctx.fillStyle=ink;
   lines.forEach((l,i)=>ctx.fillText(l,m,y+i*lh));
   if('letterSpacing' in ctx)ctx.letterSpacing='0px';
   const fy=H-m;
-  ctx.font='400 '+Math.round(fs*.8)+'px "Noto Sans KR",sans-serif';ctx.fillStyle=ink;
+  ctx.font='400 '+Math.round(fk*.85)+'px '+KO;ctx.fillStyle=ink;
+  if('letterSpacing' in ctx)ctx.letterSpacing=KLS+'px';
   if(names)ctx.fillText(names,m,fy);
-  ctx.font='300 '+Math.round(fs*.72)+'px Roboto,sans-serif';ctx.fillStyle=mute;ctx.textAlign='right';
+  const df=Math.round(fs*.72);ctx.font='300 '+df+'px Roboto,sans-serif';ctx.fillStyle=mute;ctx.textAlign='right';
+  if('letterSpacing' in ctx)ctx.letterSpacing=(df*ELS)+'px';
   if(date)ctx.fillText(date,W-m,fy);
   ctx.textAlign='left';
   ctx.font='300 '+Math.round(fs*.55)+'px Roboto,sans-serif';ctx.fillStyle=mute;
-  if('letterSpacing' in ctx)ctx.letterSpacing=(fs*.06)+'px';
+  if('letterSpacing' in ctx)ctx.letterSpacing=(fs*.55*(.11+ELS))+'px';
   const tag='GREENBEAN PHOTO';
-  if(full)ctx.fillText(tag,m,m+fs*.6);else ctx.fillText(tag,m,H-m*.38);
+  if(full)ctx.fillText(tag,m,m+fs*.6);else ctx.fillText(tag,m,H-m*.38-15);
   if('letterSpacing' in ctx)ctx.letterSpacing='0px';
 }
 
+const loadedTxt=new Set();
+function ensureFont(t){
+  const need=[...new Set(t)].filter(c=>!loadedTxt.has(c)).join('');
+  if(!need||!document.fonts)return;
+  need.split('').forEach(c=>loadedTxt.add(c));
+  document.fonts.load('400 40px "Hi Melody"',need).then(draw).catch(()=>{});
+}
 function seg(id,attr,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr]);draw()})}
 seg('ratio','r',v=>{[W,H]=v.split('x').map(Number);ox=oy=0});
 seg('style','s',v=>{style=v;ox=oy=0});
@@ -234,7 +245,7 @@ const doSave=()=>{
 };
 $('save').addEventListener('click',doSave);$('save2').addEventListener('click',doSave);
 
-Promise.all([document.fonts.load('400 40px "Noto Sans KR"'),document.fonts.load('300 30px Roboto')]).catch(()=>{}).finally(draw);
+Promise.all([document.fonts.load('400 40px "Hi Melody"'),document.fonts.load('300 30px Roboto')]).catch(()=>{}).finally(draw);
 draw();
 }
 </script>
