@@ -22,7 +22,10 @@ h1{font-family:Roboto,sans-serif;font-weight:300;font-size:clamp(34px,8vw,56px);
 .stage{background:var(--cs);display:grid;place-items:center;padding:14px;border:1px solid var(--ink)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 12px}
 .bar{position:sticky;bottom:0;z-index:3;background:var(--hd);padding:10px 0 14px;border-top:1px solid var(--ink);margin-top:20px}
-canvas{display:block;width:auto;height:auto;max-width:100%;max-height:50vh;touch-action:none;background:#fff;cursor:grab}
+canvas{display:block;width:auto;height:auto;max-width:100%;max-height:50vh;touch-action:auto;background:#fff}
+canvas.move{touch-action:none;cursor:grab;outline:3px solid var(--em);outline-offset:-3px}
+.mv{display:block;margin:10px auto 0;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:none;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.mv[aria-pressed=true]{background:var(--vc)}
 .hint{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 0}
 .f{border-top:1px solid var(--ink);padding:16px 0}
 .f:last-of-type{border-bottom:1px solid var(--ink)}
@@ -60,7 +63,8 @@ input[type=range]{width:100%;accent-color:var(--em)}
   <button class="pick" id="save2" type="button" disabled style="font:inherit;font-size:15px;color:var(--ink)">③ 저장하기</button>
 </div>
 <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="땡큐카드 미리보기"></canvas></div>
-<p class="hint" id="hint">사진을 끌어서 위치를 맞추고, 아래에서 ② 비율·디자인·문구를 바꿔 보세요.</p>
+<button class="mv" id="mv" type="button" aria-pressed="false" disabled>사진 위치 맞추기</button>
+<p class="hint" id="hint">위치 맞추기를 켜면 사진을 끌어서 옮길 수 있어요. 끝나면 다시 눌러 꺼 주세요.</p>
 
 <div class="f"><label for="zoom">사진 크기</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></div>
 <div class="f"><span class="l">비율</span>
@@ -182,13 +186,14 @@ $('zoom').addEventListener('input',e=>{zoom=+e.target.value;draw()});
 $('file').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   const url=URL.createObjectURL(f);const im=new Image();
-  im.onload=()=>{img=im;zoom=1;$('zoom').value=1;ox=oy=0;$('save').disabled=false;$('save2').disabled=false;$('ok').textContent='';$('out').innerHTML='';draw()};
+  im.onload=()=>{img=im;zoom=1;$('zoom').value=1;ox=oy=0;$('save').disabled=false;$('save2').disabled=false;$('mv').disabled=false;$('ok').textContent='';$('out').innerHTML='';draw()};
   im.onerror=()=>{$('ok').textContent='이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'};
   im.src=url;
 });
 
 let drag=null;
-cv.addEventListener('pointerdown',e=>{if(!img)return;cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,ox,oy};cv.style.cursor='grabbing'});
+const mv=$('mv');mv.addEventListener('click',()=>{const on=mv.getAttribute('aria-pressed')!=='true';mv.setAttribute('aria-pressed',on);cv.classList.toggle('move',on);mv.textContent=on?'위치 맞추기 끝내기':'사진 위치 맞추기'});
+cv.addEventListener('pointerdown',e=>{if(!img||!cv.classList.contains('move'))return;cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,ox,oy};cv.style.cursor='grabbing'});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const k=W/cv.getBoundingClientRect().width;ox=drag.ox+(e.clientX-drag.x)*k;oy=drag.oy+(e.clientY-drag.y)*k;draw()});
 const end=()=>{drag=null;cv.style.cursor='grab'};
 cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
