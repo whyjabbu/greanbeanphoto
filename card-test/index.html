@@ -183,13 +183,32 @@ $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(
 ['msg','names','date'].forEach(i=>$(i).addEventListener('input',draw));
 $('zoom').addEventListener('input',e=>{zoom=+e.target.value;draw()});
 
-$('file').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;
-  const url=URL.createObjectURL(f);const im=new Image();
-  im.onload=()=>{img=im;zoom=1;$('zoom').value=1;ox=oy=0;$('save').disabled=false;$('save2').disabled=false;$('mv').disabled=false;$('ok').textContent='';$('out').innerHTML='';draw()};
-  im.onerror=()=>{$('ok').textContent='이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'};
-  im.src=url;
-});
+function shrink(src){
+  const max=2400,k=Math.min(1,max/Math.max(src.width,src.height));
+  if(k===1&&!(src instanceof ImageBitmap))return src;
+  const c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c;
+}
+function viaImg(url){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url})}
+function viaReader(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>viaImg(r.result).then(ok,no);r.onerror=no;r.readAsDataURL(f)})}
+async function loadFile(f){
+  $('ok').textContent='사진을 불러오는 중이에요…';
+  let src=null;
+  try{if(window.createImageBitmap)src=await createImageBitmap(f)}catch(e){}
+  if(!src){try{src=await viaImg(URL.createObjectURL(f))}catch(e){}}
+  if(!src){try{src=await viaReader(f)}catch(e){}}
+  if(!src){
+    const heic=/hei[cf]/i.test(f.type+f.name);
+    $('ok').textContent=heic?'HEIC 사진은 이 브라우저에서 열 수 없어요. JPG 사진을 고르거나 크롬에서 열어 주세요.':'이 사진은 열 수 없어요. 다른 사진을 골라 주세요.';
+    return;
+  }
+  img=shrink(src);zoom=1;$('zoom').value=1;ox=oy=0;
+  ['save','save2','mv'].forEach(i=>$(i).disabled=false);
+  $('ok').textContent='';$('out').innerHTML='';draw();
+  $('cv').scrollIntoView({block:'center',behavior:'smooth'});
+}
+const onPick=e=>{const f=e.target.files&&e.target.files[0];if(f)loadFile(f)};
+$('file').addEventListener('change',onPick);
 
 let drag=null;
 const mv=$('mv');mv.addEventListener('click',()=>{const on=mv.getAttribute('aria-pressed')!=='true';mv.setAttribute('aria-pressed',on);cv.classList.toggle('move',on);mv.textContent=on?'위치 맞추기 끝내기':'사진 위치 맞추기'});
