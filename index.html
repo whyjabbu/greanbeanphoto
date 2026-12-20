@@ -74,33 +74,69 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:68px
 .fine{font-size:13px;color:var(--mute);margin:22px 0 0;max-width:34em}
 .big{font-family:Roboto,sans-serif;font-weight:300;font-size:clamp(64px,18vw,128px);line-height:1;letter-spacing:-.04em;margin:0}
 .big + p{margin:8px 0 48px;color:var(--mute)}
+.was{font-size:13px}
+.opts{display:flex;gap:8px;margin:0 0 36px;flex-wrap:wrap}
+.ob{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:8px 22px;border:1px solid var(--ink);border-radius:999px;background:none;font-size:15px;text-align:left}
+.ob span{font-family:Roboto,sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ob[aria-selected=true]{background:var(--vc)}
+.pr{margin:0;color:var(--mute)}
+.pr b{font-family:Roboto,sans-serif;font-weight:300;font-size:clamp(44px,12vw,72px);letter-spacing:-.03em;color:var(--ink);margin-right:6px}
+.lead{margin:10px 0 32px;max-width:30em}
+.row dd small + small{margin-top:4px}
 </style>
 <section class="page inner" id="p-option"><div class="w">
   <h1 class="ttl" lang="en">Option</h1>
-  <dl class="rows">
-    <div class="row"><dt>촬영</dt><dd>본식 홈마스냅<small>망원 렌즈, 신부 위주</small></dd></div>
-    <div class="row"><dt>시간</dt><dd>예식 30분 전 — 원판 촬영까지</dd></div>
-    <div class="row"><dt>원본</dt><dd>500–600장<small>예식 종료 후 1일 이내 전달</small></dd></div>
-    <div class="row"><dt>보정</dt><dd>작가픽 25장<small>톤 보정 20장 · 정밀 보정 5장 / 셀렉 완료 후 1주 이내 전달</small></dd></div>
-    <div class="row"><dt>추가</dt><dd>정밀 보정 1장당 8,000원</dd></div>
-    <div class="row"><dt>전달</dt><dd>이메일 또는 구글 드라이브</dd></div>
-    <div class="row"><dt>출장비</dt><dd>별도 문의</dd></div>
-  </dl>
-  <p class="fine">서브 스냅으로 진행되어, 메인 작가님과의 동선이나 예식장 조명, 하객 시야에 따라 일부 컷은 촬영이 어려울 수 있습니다.</p>
+  <div class="opts" role="tablist" aria-label="촬영 옵션">
+    <button class="ob" role="tab" id="t1" aria-selected="true" aria-controls="o1"><span lang="en">Option 1</span>홈마스냅</button>
+    <button class="ob" role="tab" id="t2" aria-selected="false" aria-controls="o2" tabindex="-1"><span lang="en">Option 2</span>서브스냅</button>
+  </div>
+  <div class="op" id="o1" role="tabpanel" aria-labelledby="t1">
+    <p class="pr"><b lang="en">200,000</b>원</p>
+    <p class="lead">신부님 한 사람에게 시선을 둡니다. 망원 렌즈로 하객석에서, 표정과 떨림을 가까이 담아요.</p>
+    <dl class="rows">
+      <div class="row"><dt>촬영</dt><dd>홈마스냅<small>신부님 위주 · 망원 렌즈 · 하객석과 원거리</small></dd></div>
+      <div class="row"><dt>시간</dt><dd>예식 30분 전 — 원판 촬영까지</dd></div>
+      <div class="row"><dt>원본</dt><dd>500–600장<small>예식 종료 후 1일 이내 전달</small></dd></div>
+      <div class="row"><dt>보정</dt><dd>총 27장<small>작가픽 25장 · 색보정 20장 + 정밀 보정 5장 — 예식일 이후 1주 이내 전달</small><small>신부님픽 2장 · 정밀 보정 — 셀렉본 확인일 이후 1주 이내 전달</small></dd></div>
+      <div class="row"><dt>추가</dt><dd>정밀 보정 1장당 8,000원</dd></div>
+      <div class="row"><dt>전달</dt><dd>이메일 또는 구글 드라이브</dd></div>
+      <div class="row"><dt>출장비</dt><dd>별도 문의</dd></div>
+    </dl>
+  </div>
+  <div class="op" id="o2" role="tabpanel" aria-labelledby="t2" hidden>
+    <p class="pr"><b lang="en">200,000</b>원</p>
+    <p class="lead">신부님을 중심으로, 그날의 공기까지 함께 기록합니다. 하객의 웃음, 공간의 빛, 작은 디테일을 담아요.</p>
+    <dl class="rows">
+      <div class="row"><dt>촬영</dt><dd>서브스냅<small>신부님 중심 · 현장 분위기 · 하객과 공간, 디테일</small></dd></div>
+      <div class="row"><dt>시간</dt><dd>예식 30분 전 — 원판 촬영까지</dd></div>
+      <div class="row"><dt>원본</dt><dd>500–600장<small>예식 종료 후 1일 이내 전달</small></dd></div>
+      <div class="row"><dt>보정</dt><dd>총 27장<small>작가픽 25장 · 색보정 20장 + 정밀 보정 5장 — 예식일 이후 1주 이내 전달</small><small>신부님픽 2장 · 정밀 보정 — 셀렉본 확인일 이후 1주 이내 전달</small></dd></div>
+      <div class="row"><dt>추가</dt><dd>정밀 보정 1장당 8,000원</dd></div>
+      <div class="row"><dt>전달</dt><dd>이메일 또는 구글 드라이브</dd></div>
+      <div class="row"><dt>출장비</dt><dd>별도 문의</dd></div>
+    </dl>
+  </div>
+  <p class="fine">메인 스냅과 함께 진행되어, 메인 작가님과의 동선이나 예식장 조명, 하객 시야에 따라 일부 컷은 촬영이 어려울 수 있습니다.</p>
 </div></section>
 
 <section class="page inner" id="p-event"><div class="w">
   <h1 class="ttl" lang="en">Event</h1>
   <p class="big" lang="en">50,000</p>
-  <p>원 · 정식 오픈 전 초상권 동의 이벤트가</p>
+  <p>원 · 정식 오픈 전 초상권 동의 이벤트가<br><span class="was">Option 1 홈마스냅 구성 그대로 · 정상가 200,000원</span></p>
   <dl class="rows">
+    <div class="row"><dt>촬영</dt><dd>홈마스냅<small>신부님 위주 · 망원 렌즈 · 하객석과 원거리</small></dd></div>
+      <div class="row"><dt>시간</dt><dd>예식 30분 전 — 원판 촬영까지</dd></div>
+      <div class="row"><dt>원본</dt><dd>500–600장<small>예식 종료 후 1일 이내 전달</small></dd></div>
+      <div class="row"><dt>보정</dt><dd>총 27장<small>작가픽 25장 · 색보정 20장 + 정밀 보정 5장 — 예식일 이후 1주 이내 전달</small><small>신부님픽 2장 · 정밀 보정 — 셀렉본 확인일 이후 1주 이내 전달</small></dd></div>
+      <div class="row"><dt>추가</dt><dd>정밀 보정 1장당 8,000원</dd></div>
+      <div class="row"><dt>전달</dt><dd>이메일 또는 구글 드라이브</dd></div>
+      <div class="row"><dt>출장비</dt><dd>별도 문의</dd></div>
     <div class="row"><dt>조건</dt><dd>촬영본을 그린빈포토 포트폴리오 및 SNS에 활용하는 데 동의</dd></div>
     <div class="row"><dt>확정</dt><dd>안내 후 24시간 이내 전액 입금<small>기한 내 미입금 시 자동 취소</small></dd></div>
     <div class="row"><dt>14일 전까지</dt><dd>100% 환불</dd></div>
     <div class="row"><dt>7–13일 전</dt><dd>50% 환불</dd></div>
     <div class="row"><dt>6일 전–당일</dt><dd>환불 불가 (노쇼 포함)</dd></div>
     <div class="row"><dt>일정 변경</dt><dd>변경된 날짜에 촬영 가능하면 1회 무료 변경</dd></div>
-    <div class="row"><dt>출장비</dt><dd>별도 문의</dd></div>
   </dl>
   <p class="fine">취소 기준일은 예식일입니다.</p>
 </div></section>
@@ -268,6 +304,9 @@ mb.onclick=()=>setM(!mn.classList.contains('on'));
 mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
 $('dm').addEventListener('click',()=>{try{navigator.clipboard.writeText($('tpl').textContent).then(()=>{$('ok').textContent='양식이 복사되었어요. DM 창에 붙여 넣어 보내 주세요.'}).catch(()=>{})}catch(e){}});
+const tabs=[...document.querySelectorAll('.ob')];
+const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus()}}});
 addEventListener('hashchange',route);
 cal();route();
 }
