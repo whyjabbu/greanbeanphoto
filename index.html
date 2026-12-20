@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그린빈포토 본식 홈마스냅</title>
+<meta name="claude:search" content="본식 홈마스냅 촬영 브랜드 그린빈포토의 미니멀한 소개 사이트입니다. 홈, 옵션, 이벤트, 포트폴리오, 예약 캘린더 메뉴로 나뉘어 있고, 예약 가능한 날짜를 달력으로 보여 주고 예약 양식을 복사할 수 있습니다. 넓은 여백과 얇은 선, 큰 워드마크가 있는 연한 허니듀 초록 톤의 에디토리얼 스타일 페이지입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--hd:#f0f7ea;--cs:#fffae0;--vc:#eee59f;--wg:#aad480;--em:#75c97f;--ink:#1e2a20;--mute:#6f7f71;--rule:#1e2a20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--hd);color:var(--ink);font:15px/1.7 "Roboto","Noto Sans KR",system-ui,sans-serif;font-weight:400;letter-spacing:-.02em;overflow-x:clip;word-break:keep-all}
+[lang=en]{letter-spacing:0}
+.w{max-width:720px;margin:0 auto;padding:0 22px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--hd)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;position:relative}
+
+.mark{width:30px;height:30px;color:var(--em);display:block}
+.mbtn{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.mbtn i{display:block;width:20px;height:1px;background:var(--ink);position:relative;transition:background .2s}
+.mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;width:20px;height:1px;background:var(--ink);transition:transform .25s}
+.mbtn i::before{transform:translateY(-5px)}.mbtn i::after{transform:translateY(5px)}
+.mbtn[aria-expanded=true] i{background:transparent}
+.mbtn[aria-expanded=true] i::before{transform:rotate(45deg)}.mbtn[aria-expanded=true] i::after{transform:rotate(-45deg)}
+.menu{position:absolute;top:100%;left:0;right:0;background:var(--hd);border-bottom:1px solid var(--rule);display:none;flex-direction:column;padding:18px 22px 26px;font-family:Roboto,sans-serif;font-weight:300;font-size:30px;line-height:1.2;letter-spacing:-.01em}
+.menu.on{display:flex}
+.menu a{text-decoration:none;padding:8px 0;color:var(--mute)}
+.menu a[aria-current=page]{color:var(--ink)}
+</style>
+<nav><div class="w">
+  <a href="#home" aria-label="홈"><svg class="mark" viewBox="0 0 30 30"><g fill="currentColor"><path d="M15 15C9 11 8 5 11.5 4c2-.6 3.5 1 3.5 2.5 0-1.5 1.5-3.1 3.5-2.5C22 5 21 11 15 15z" transform="rotate(45 15 15)"/><path d="M15 15C9 11 8 5 11.5 4c2-.6 3.5 1 3.5 2.5 0-1.5 1.5-3.1 3.5-2.5C22 5 21 11 15 15z" transform="rotate(135 15 15)"/><path d="M15 15C9 11 8 5 11.5 4c2-.6 3.5 1 3.5 2.5 0-1.5 1.5-3.1 3.5-2.5C22 5 21 11 15 15z" transform="rotate(225 15 15)"/><path d="M15 15C9 11 8 5 11.5 4c2-.6 3.5 1 3.5 2.5 0-1.5 1.5-3.1 3.5-2.5C22 5 21 11 15 15z" transform="rotate(315 15 15)"/></g><path d="M15 15Q16 22 19.5 28.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i></i></button>
+  <div class="menu" id="menu" lang="en">
+    <a href="#home">Home</a><a href="#option">Option</a><a href="#event">Event</a><a href="#portfolio">Portfolio</a><a href="#booking-calendar">Booking calendar</a>
+  </div>
+</div></nav>
+
+<style>
+.page{display:none;min-height:calc(100vh - 110px)}
+.page.on{display:block}
+.home .w{padding-top:24px;padding-bottom:6px}#p-home{min-height:0}
+.intro{font-size:calc(13px - 2pt);line-height:1.75;margin:0 0 14px;color:var(--ink)}
+.plate{margin:180px 0 0 30%;width:70%;aspect-ratio:3/2;background:linear-gradient(160deg,var(--cs),var(--vc) 55%,var(--wg));position:relative;overflow:hidden}
+.plate::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,var(--hd) 0,transparent 45%)}
+.plate svg{position:absolute;left:50%;top:50%;width:22%;transform:translate(-50%,-50%);z-index:1;color:var(--hd)}
+.word{margin:0;font-family:Roboto,sans-serif;font-weight:300;font-size:clamp(46px,14vw,104px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+.word span{display:block}
+</style>
+<main>
+<section class="page home" id="p-home"><div class="w">
+  <div class="word" lang="en"><span>Greenbean</span><span>Photo</span></div>
+  <div class="plate" aria-hidden="true"><svg viewBox="0 0 30 30"><g fill="currentColor"><path d="M15 15C9 11 8 5 11.5 4c2-.6 3.5 1 3.5 2.5 0-1.5 1.5-3.1 3.5-2.5C22 5 21 11 15 15z" transform="rotate(45 15 15)"/><path d="M15 15C9 11 8 5 11.5 4c2-.6 3.5 1 3.5 2.5 0-1.5 1.5-3.1 3.5-2.5C22 5 21 11 15 15z" transform="rotate(135 15 15)"/><path d="M15 15C9 11 8 5 11.5 4c2-.6 3.5 1 3.5 2.5 0-1.5 1.5-3.1 3.5-2.5C22 5 21 11 15 15z" transform="rotate(225 15 15)"/><path d="M15 15C9 11 8 5 11.5 4c2-.6 3.5 1 3.5 2.5 0-1.5 1.5-3.1 3.5-2.5C22 5 21 11 15 15z" transform="rotate(315 15 15)"/></g><path d="M15 15Q16 22 19.5 28.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+</div></section>
+
+<style>
+.inner .w{padding-top:48px;padding-bottom:80px}
+.ttl{font-family:Roboto,sans-serif;font-weight:300;font-size:clamp(34px,8vw,56px);line-height:1;letter-spacing:-.02em;margin:0 0 40px}
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.row dt{font-family:Roboto,"Noto Sans KR",sans-serif;font-size:12px;color:var(--mute);padding-top:2px}
+.row dd{margin:0}
+.row dd small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:460px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+.fine{font-size:13px;color:var(--mute);margin:22px 0 0;max-width:34em}
+.big{font-family:Roboto,sans-serif;font-weight:300;font-size:clamp(64px,18vw,128px);line-height:1;letter-spacing:-.04em;margin:0}
+.big + p{margin:8px 0 48px;color:var(--mute)}
+</style>
+<section class="page inner" id="p-option"><div class="w">
+  <h1 class="ttl" lang="en">Option</h1>
+  <dl class="rows">
+    <div class="row"><dt>촬영</dt><dd>본식 홈마스냅<small>망원 렌즈, 신부 위주</small></dd></div>
+    <div class="row"><dt>시간</dt><dd>예식 30분 전 — 원판 촬영까지</dd></div>
+    <div class="row"><dt>원본</dt><dd>500–600장<small>예식 종료 후 1일 이내 전달</small></dd></div>
+    <div class="row"><dt>보정</dt><dd>작가픽 25장<small>톤 보정 20장 · 정밀 보정 5장 / 셀렉 완료 후 1주 이내 전달</small></dd></div>
+    <div class="row"><dt>추가</dt><dd>정밀 보정 1장당 8,000원</dd></div>
+    <div class="row"><dt>전달</dt><dd>이메일 또는 구글 드라이브</dd></div>
+    <div class="row"><dt>출장비</dt><dd>별도 문의</dd></div>
+  </dl>
+  <p class="fine">서브 스냅으로 진행되어, 메인 작가님과의 동선이나 예식장 조명, 하객 시야에 따라 일부 컷은 촬영이 어려울 수 있습니다.</p>
+</div></section>
+
+<section class="page inner" id="p-event"><div class="w">
+  <h1 class="ttl" lang="en">Event</h1>
+  <p class="big" lang="en">50,000</p>
+  <p>원 · 정식 오픈 전 초상권 동의 이벤트가</p>
+  <dl class="rows">
+    <div class="row"><dt>조건</dt><dd>촬영본을 그린빈포토 포트폴리오 및 SNS에 활용하는 데 동의</dd></div>
+    <div class="row"><dt>확정</dt><dd>안내 후 24시간 이내 전액 입금<small>기한 내 미입금 시 자동 취소</small></dd></div>
+    <div class="row"><dt>14일 전까지</dt><dd>100% 환불</dd></div>
+    <div class="row"><dt>7–13일 전</dt><dd>50% 환불</dd></div>
+    <div class="row"><dt>6일 전–당일</dt><dd>환불 불가 (노쇼 포함)</dd></div>
+    <div class="row"><dt>일정 변경</dt><dd>변경된 날짜에 촬영 가능하면 1회 무료 변경</dd></div>
+    <div class="row"><dt>출장비</dt><dd>별도 문의</dd></div>
+  </dl>
+  <p class="fine">취소 기준일은 예식일입니다.</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid div{aspect-ratio:4/5;background:var(--cs)}
+.grid div:nth-child(3n+2){background:var(--vc);opacity:.6}
+.grid div:nth-child(4n){background:var(--wg);opacity:.45}
+.soon{font-family:Roboto,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center;margin:28px 0 0}
+</style>
+<section class="page inner" id="p-portfolio"><div class="w">
+  <h1 class="ttl" lang="en">Portfolio</h1>
+  <div class="grid" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  <p class="soon" lang="en">Coming soon</p>
+</div></section>
+
+<style>
+.calhd{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:6px 0}
+.calhd b{font-family:Roboto,sans-serif;font-weight:400;letter-spacing:0}
+.calhd button{background:none;border:0;width:44px;height:44px;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;margin-top:10px}
+.cal .wd{font-family:Roboto,sans-serif;font-size:11px;color:var(--mute);padding:8px 0;letter-spacing:.06em}
+.d{aspect-ratio:1;display:grid;place-items:center;font-family:Roboto,sans-serif;font-size:14px;letter-spacing:0;position:relative;background:none;border:0;padding:0;color:var(--ink)}
+.d:disabled{cursor:default}
+.d.sel{box-shadow:inset 0 0 0 1px var(--em);background:var(--hd)}
+.d.part::before{content:"";position:absolute;bottom:16%;width:5px;height:5px;border-radius:50%;background:var(--em)}
+.lg .c{width:6px!important;height:6px!important;border-radius:50%;background:var(--em);vertical-align:1px!important}
+.det{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:18px;padding:16px 0;font-size:14px}
+.det b{font-weight:500}
+.det p{margin:4px 0 0;color:var(--mute)}
+.det ul{margin:8px 0 0;padding:0;list-style:none}
+.det li{padding:4px 0}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.sl{min-height:44px;border:1px solid var(--ink);background:none;border-radius:999px;font-family:Roboto,sans-serif;font-size:13px;letter-spacing:0}
+.sl.on{background:var(--vc)}
+.sl{position:relative;overflow:hidden}.sl.x{border-color:#c9d3c7;color:#a7b3a5;cursor:default}.sl.x::after{content:"";position:absolute;left:50%;top:50%;width:70%;height:1px;background:var(--ink);transform:translate(-50%,-50%) rotate(-20deg)}
+.pk{color:var(--ink)!important;margin-top:12px!important;min-height:1.4em}
+.d.o{visibility:hidden}
+.d.past{color:#b8c4b6}
+.d.full{color:var(--mute)}
+.d.full::after{content:"";position:absolute;width:62%;height:1px;background:var(--ink);transform:rotate(-35deg)}
+.d.open.we{background:var(--cs)}
+.d.td{outline:1px solid var(--ink);outline-offset:-6px}
+.lg{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:16px 0 0}
+.lg i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.lg .a{background:var(--cs);border:1px solid var(--vc)}
+.lg .b{background:linear-gradient(-35deg,transparent 46%,var(--ink) 47%,var(--ink) 53%,transparent 54%)}
+.how{margin-top:56px}
+.how ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.how li{display:grid;grid-template-columns:2.5em minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--rule)}
+.how li span{font-family:Roboto,sans-serif;font-size:12px;color:var(--mute);letter-spacing:0;padding-top:2px}
+.tpl{margin-top:40px;border:1px solid var(--rule);padding:22px}
+.tpl pre{margin:0 0 20px;font:14px/1.9 "Roboto","Noto Sans KR",sans-serif;letter-spacing:-.02em;white-space:pre-wrap}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 34px;border-radius:999px;background:var(--vc);border:1px solid var(--ink);font-family:Roboto,"Noto Sans KR",sans-serif;font-size:15px}
+.pb{display:flex;gap:8px;flex-wrap:wrap}.pill{text-decoration:none;color:var(--ink)}.pill.ghost{background:none}
+.ok{font-size:13px;color:var(--mute);margin:10px 0 0;min-height:1.4em}
+</style>
+<section class="page inner" id="p-booking-calendar"><div class="w">
+  <h1 class="ttl" lang="en">Booking calendar</h1>
+  <div class="calhd"><button id="prev" aria-label="이전 달">←</button><b id="calT" lang="en"></b><button id="next" aria-label="다음 달">→</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="lg"><span><i class="a"></i>주말 예약 가능</span><span><i class="c"></i>일부 시간 예약</span><span><i class="b"></i>예약 마감</span></div>
+  <div class="det" id="det" aria-live="polite"><p>날짜를 누르면 예약 현황이 보여요.</p></div>
+  <div class="how">
+    <ol>
+      <li><span lang="en">01</span>달력에서 날짜와 시간을 고르고 인스타그램 DM으로 문의</li>
+      <li><span lang="en">02</span>촬영 가능 여부와 상세 안내, 입금 계좌 전달</li>
+      <li><span lang="en">03</span>안내 후 24시간 이내 전액 입금</li>
+      <li><span lang="en">04</span>아래 예약 양식 작성 후 전송</li>
+      <li><span lang="en">05</span>예약 확정 안내, 예식 전 주 촬영 안내</li>
+    </ol>
+  </div>
+  <div class="tpl">
+<pre id="tpl">• 신부님 성함 / 연락처:
+• 입금자명:
+• 예식장 및 홀 이름:
+• 예식 일시:
+• 신부대기실 입장 예정 시간:
+• 초상권 활용 동의 여부: (동의합니다)</pre>
+    <div class="pb"><button class="pill ghost" id="copy" type="button">양식 복사</button><a class="pill" id="dm" href="https://ig.me/m/greenbean.photo" target="_blank" rel="noopener">복사하고 인스타 DM 보내기</a></div>
+    <p class="ok" id="ok" aria-live="polite"></p>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{border:0}
+footer .w{padding-top:22px;padding-bottom:30px;font-size:11px;color:var(--mute)}footer .ft{margin-left:30%;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:4px}
+</style>
+<footer><div class="w"><div class="ft"><p class="intro">그린빈포토는 망원 렌즈로 하객석에서 신부님의 표정과 순간을 담는 본식 홈마스냅입니다. 메인 작가님과 DVD 기사님의 동선을 피해, 멀리서 조용히 촬영합니다.</p><span>사업자등록번호 634-27-02297</span><a lang="en" href="https://www.instagram.com/greenbean.photo" target="_blank" rel="noopener">Instagram @greenbean.photo</a><span lang="en">© Greenbean Photo</span></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* 예약된 예식 시간만 기록 (이름·장소 없음). t가 비어 있으면 시간 확인 중. 하루를 통째로 닫으려면 FULL에 날짜 추가 */
+const BOOKED=[
+ {d:'2027-01-09',t:'11:00'},{d:'2027-03-28',t:'12:10'},{d:'2027-05-30',t:'11:30'},{d:'2027-07-04',t:'13:30'},
+ {d:'2027-08-15',t:'12:00'},{d:'2027-08-28',t:''},{d:'2027-10-02',t:'12:30'},{d:'2027-10-30',t:'12:20'},
+ {d:'2027-11-14',t:'15:00'},{d:'2027-11-20',t:'16:40'},{d:'2027-11-27',t:'12:30'},{d:'2027-12-05',t:'11:20'},
+ {d:'2027-12-11',t:'18:00'},{d:'2028-02-20',t:'17:00'}
+];
+const FULL=[];
+const PAGES=['home','option','event','portfolio','booking-calendar'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=ymd(new Date());
+let cur=new Date();cur.setDate(1);
+
+function route(){
+  const h=location.hash.slice(1);const p=PAGES.includes(h)?h:'home';
+  PAGES.forEach(x=>$('p-'+x).classList.toggle('on',x===p));
+  document.querySelectorAll('.menu a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  scrollTo(0,0);
+}
+function cal(){
+  const y=cur.getFullYear(),m=cur.getMonth();
+  $('calT').textContent=MON[m]+' '+y;
+  let h=['S','M','T','W','T','F','S'].map(w=>'<div class="wd">'+w+'</div>').join('');
+  const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++)h+='<div class="d o"></div>';
+  for(let d=1;d<=n;d++){
+    const dt=new Date(y,m,d),s=ymd(dt),we=dt.getDay()===0||dt.getDay()===6;
+    const st=stateOf(s);
+    const lbl={past:'지난 날짜',full:'예약 마감',part:'일부 시간 예약',open:'예약 가능'}[st];
+    h+='<button class="d '+st+(we?' we':'')+(s===today?' td':'')+(s===sel?' sel':'')+'" data-d="'+s+'" aria-label="'+(m+1)+'월 '+d+'일 '+lbl+'"'+(st==='past'?' disabled':'')+'>'+d+'</button>';
+  }
+  $('cal').innerHTML=h;
+}
+const on=s=>BOOKED.filter(b=>b.d===s).sort((a,b)=>a.t.localeCompare(b.t));
+const SLOTS=[];for(let m=600;m<=1140;m+=30)SLOTS.push(m);
+const toM=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const mt=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const GAP=150;
+function taken(s,m){const b=on(s);if(FULL.includes(s)||b.some(x=>!x.t))return true;return b.some(x=>Math.abs(toM(x.t)-m)<GAP)}
+function stateOf(s){if(s<today)return'past';const b=on(s);if(!b.length&&!FULL.includes(s))return'open';return SLOTS.every(m=>taken(s,m))?'full':'part'}
+let sel='';
+function detail(s){
+  sel=s;cal();
+  const dt=new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8));
+  const W=['일','월','화','수','목','금','토'];
+  const lbl=(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+W[dt.getDay()]+')';
+  let h='<b>'+lbl+'</b><p>예식 시간을 골라 주세요.</p><div class="slots">';
+  SLOTS.forEach(m=>{const t=taken(s,m);h+='<button class="sl'+(t?' x':'')+'" data-t="'+mt(m)+'"'+(t?' disabled aria-label="'+mt(m)+' 예약 완료"':'')+'>'+mt(m)+'</button>'});
+  h+='</div><p class="pk" id="pk"></p>';
+  $('det').innerHTML=h;$('det').dataset.lbl=lbl;
+}
+$('det').addEventListener('click',e=>{
+  const b=e.target.closest('button.sl');if(!b||b.disabled)return;
+  document.querySelectorAll('.sl.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const [hh,mm]=b.dataset.t.split(':').map(Number);
+  const k=(hh<12?'오전 ':hh===12?'낮 ':'오후 ')+(hh>12?hh-12:hh)+'시'+(mm?' '+mm+'분':'');
+  const y=sel.slice(0,4);
+  $('pk').textContent=$('det').dataset.lbl+' '+k+' 예약 가능합니다. 아래 양식에 반영했어요.';
+  const t=$('tpl');t.textContent=t.textContent.replace(/• 예식 일시:.*/,'• 예식 일시: '+y+'년 '+$('det').dataset.lbl+' '+k);
+});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)detail(b.dataset.d)});
+$('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);cal()};
+$('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);cal()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('tpl').textContent);$('ok').textContent='복사되었습니다.'}catch(e){$('ok').textContent='양식을 길게 눌러 복사해 주세요.'}};
+const mb=$('mbtn'),mn=$('menu');
+const setM=o=>{mn.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')};
+mb.onclick=()=>setM(!mn.classList.contains('on'));
+mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+$('dm').addEventListener('click',()=>{try{navigator.clipboard.writeText($('tpl').textContent).then(()=>{$('ok').textContent='양식이 복사되었어요. DM 창에 붙여 넣어 보내 주세요.'}).catch(()=>{})}catch(e){}});
+addEventListener('hashchange',route);
+cal();route();
+}
+</script>
+</body>
+</html>
