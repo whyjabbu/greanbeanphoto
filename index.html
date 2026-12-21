@@ -79,6 +79,7 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:68px
 .ob{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:8px 22px;border:1px solid var(--ink);border-radius:999px;background:none;font-size:15px;text-align:left}
 .ob span{font-family:Roboto,sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .ob[aria-selected=true]{background:var(--vc)}
+.opts:has(.ob:nth-child(3)) .ob{padding:8px 16px}
 .pr{margin:0;color:var(--mute)}
 .pr b{font-family:Roboto,sans-serif;font-weight:300;font-size:clamp(44px,12vw,72px);letter-spacing:-.03em;color:var(--ink);margin-right:6px}
 .lead{margin:22px 0 32px;max-width:30em}
@@ -158,8 +159,23 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:68px
 </style>
 <section class="page inner" id="p-portfolio"><div class="w">
   <h1 class="ttl" lang="en">Portfolio</h1>
-  <div class="grid" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-  <p class="soon" lang="en">Coming soon</p>
+  <div class="opts" role="tablist" aria-label="포트폴리오 분류">
+    <button class="ob" role="tab" id="pt1" aria-selected="true" aria-controls="pf1"><span lang="en">01</span>홈마스냅</button>
+    <button class="ob" role="tab" id="pt2" aria-selected="false" aria-controls="pf2" tabindex="-1"><span lang="en">02</span>서브스냅</button>
+    <button class="ob" role="tab" id="pt3" aria-selected="false" aria-controls="pf3" tabindex="-1"><span lang="en">03</span>아이폰 스냅</button>
+  </div>
+  <div class="op" id="pf1" role="tabpanel" aria-labelledby="pt1">
+    <div class="grid" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="soon" lang="en">Coming soon</p>
+  </div>
+  <div class="op" id="pf2" role="tabpanel" aria-labelledby="pt2" hidden>
+    <div class="grid" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="soon" lang="en">Coming soon</p>
+  </div>
+  <div class="op" id="pf3" role="tabpanel" aria-labelledby="pt3" hidden>
+    <div class="grid" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="soon" lang="en">Coming soon</p>
+  </div>
 </div></section>
 
 <style>
@@ -312,9 +328,11 @@ mb.onclick=()=>setM(!mn.classList.contains('on'));
 mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
 $('dm').addEventListener('click',()=>{try{navigator.clipboard.writeText($('tpl').textContent).then(()=>{$('ok').textContent='양식이 복사되었어요. DM 창에 붙여 넣어 보내 주세요.'}).catch(()=>{})}catch(e){}});
-const tabs=[...document.querySelectorAll('.ob')];
-const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
-tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus()}}});
+document.querySelectorAll('.opts').forEach(list=>{
+  const tabs=[...list.querySelectorAll('.ob')];
+  const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
+  tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus()}}});
+});
 addEventListener('hashchange',route);
 cal();route();
 }
