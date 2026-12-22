@@ -155,6 +155,8 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:68px
 .grid div{aspect-ratio:4/5;background:var(--cs)}
 .grid div:nth-child(3n+2){background:var(--vc);opacity:.6}
 .grid div:nth-child(4n){background:var(--wg);opacity:.45}
+.grid.ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--cs)}
+.grid.ph img:first-child{grid-column:1/-1}
 .soon{font-family:Roboto,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center;margin:28px 0 0}
 </style>
 <section class="page inner" id="p-portfolio"><div class="w">
@@ -173,8 +175,11 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:68px
     <p class="soon" lang="en">Coming soon</p>
   </div>
   <div class="op" id="pf3" role="tabpanel" aria-labelledby="pt3" hidden>
-    <div class="grid" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-    <p class="soon" lang="en">Coming soon</p>
+    <div class="grid ph">
+      <img src="images/portfolio/iphone/iphone-01.jpg" alt="베일을 쓰고 부케를 든 신부, 아이폰 스냅" loading="lazy">
+      <img src="images/portfolio/iphone/iphone-02.jpg" alt="반지를 낀 손을 들어 보이며 웃는 신랑 신부, 아이폰 스냅" loading="lazy">
+      <img src="images/portfolio/iphone/iphone-03.jpg" alt="꽃 장식 앞에서 행진하는 신랑 신부, 아이폰 스냅" loading="lazy">
+    </div>
   </div>
 </div></section>
 
