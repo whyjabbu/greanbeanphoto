@@ -254,7 +254,7 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:68px
 • 예식 일시:
 • 신부대기실 입장 예정 시간:
 • 초상권 활용 동의 여부: (동의합니다)</pre>
-    <div class="pb"><button class="pill ghost" id="copy" type="button">양식 복사</button><a class="pill" id="dm" href="https://ig.me/m/greenbean.photo" target="_blank" rel="noopener">복사하고 인스타 DM 보내기</a></div>
+    <div class="pb"><button class="pill ghost" id="copy" type="button">양식 복사</button><a class="pill" id="dm" href="https://ig.me/m/greenbean.photo" target="_blank" rel="noopener">복사하고 인스타 DM 보내기</a><a class="pill" id="kakao" href="https://pf.kakao.com/_xduWkX/chat" target="_blank" rel="noopener">복사하고 카톡으로 연락하기</a></div>
     <p class="ok" id="ok" aria-live="polite"></p>
   </div>
 </div></section>
@@ -341,6 +341,7 @@ mb.onclick=()=>setM(!mn.classList.contains('on'));
 mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
 $('dm').addEventListener('click',()=>{try{navigator.clipboard.writeText($('tpl').textContent).then(()=>{$('ok').textContent='양식이 복사되었어요. DM 창에 붙여 넣어 보내 주세요.'}).catch(()=>{})}catch(e){}});
+$('kakao').addEventListener('click',()=>{try{navigator.clipboard.writeText($('tpl').textContent).then(()=>{$('ok').textContent='양식이 복사되었어요. 카카오톡 채팅창에 붙여 넣어 보내 주세요.'}).catch(()=>{})}catch(e){}});
 document.querySelectorAll('.opts').forEach(list=>{
   const tabs=[...list.querySelectorAll('.ob')];
   const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
